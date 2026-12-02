@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Personal internship tracker for a daily automated search.">
+  <title>Internship Tracker</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#roles">Skip to roles</a>
+
+  <header class="site-header">
+    <div class="wrap header-top">
+      <div class="header-text">
+        <h1>Internship Tracker</h1>
+        <p class="subtitle">Steven Ning · UC Irvine · Data Science and Business Information Management · Class of 2028</p>
+        <p class="focus">AI product management first, then AI and ML engineering. Summer 2027 first. Preferred: San Francisco, Bay Area, Southern California, New York City.</p>
+        <p class="updated" id="last-updated">Loading roles…</p>
+      </div>
+      <button id="theme-toggle" class="btn btn-ghost theme-toggle" type="button">Dark mode</button>
+    </div>
+    <div class="wrap">
+      <ul class="status-counts" id="status-counts" aria-label="Roles by status"></ul>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="new-today" aria-labelledby="new-today-heading">
+      <h2 id="new-today-heading"><span class="pulse" aria-hidden="true"></span>New today</h2>
+      <div id="new-today-list" class="new-today-list">
+        <p class="empty">Loading roles…</p>
+      </div>
+    </section>
+
+    <section class="roles" id="roles" aria-label="All roles">
+      <div class="tabs" role="tablist" id="tabs" aria-label="Role groups"></div>
+
+      <div class="controls">
+        <label class="control search">
+          <span class="sr-only">Search roles</span>
+          <input type="search" id="search" placeholder="Search employer, title, location, notes" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="control check">
+          <input type="checkbox" id="preferred-only">
+          <span>Preferred locations only</span>
+        </label>
+        <label class="control sort">
+          <span>Sort</span>
+          <select id="sort">
+            <option value="newest">Newest first</option>
+            <option value="deadline">Deadline soonest</option>
+            <option value="employer">Employer A to Z</option>
+          </select>
+        </label>
+      </div>
+
+      <p id="result-summary" class="result-summary" aria-live="polite"></p>
+      <div id="role-list" class="role-list" role="tabpanel" tabindex="-1"></div>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <p>Everything on this page comes from data/roles.json. Roles you mark as applied here are saved only in this browser.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
